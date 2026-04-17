@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrossel Ômega 3 — Dra. Angélica Kischener</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #09192E;
+    --navy2:  #0F2244;
+    --gold:   #C9A055;
+    --gold2:  #E4C47A;
+    --white:  #FFFFFF;
+    --muted:  rgba(255,255,255,0.55);
+    --card-w: 560px;
+    --card-h: 560px;
+  }
+
+  body {
+    background: #05101E;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    padding: 40px 20px;
+    gap: 24px;
+  }
+
+  /* ── Wrapper ── */
+  .carousel-wrapper {
+    position: relative;
+    width: var(--card-w);
+  }
+
+  .carousel-track {
+    position: relative;
+    width: var(--card-w);
+    height: var(--card-h);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,160,85,0.12);
+  }
+
+  /* ── Cards base ── */
+  .card {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card.enter-right  { transform: translateX(80px);  opacity: 0; }
+  .card.enter-left   { transform: translateX(-80px); opacity: 0; }
+  .card.active       { transform: translateX(0);     opacity: 1; pointer-events: all; }
+  .card.exit-left    { transform: translateX(-80px); opacity: 0; }
+  .card.exit-right   { transform: translateX(80px);  opacity: 0; }
+
+  /* ── Nav buttons ── */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: rgba(201,160,85,0.88);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 20;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  }
+  .nav-btn:hover { background: var(--gold2); transform: translateY(-50%) scale(1.08); }
+  .nav-prev { left: -23px; }
+  .nav-next { right: -23px; }
+  .nav-btn svg { width: 18px; height: 18px; stroke: #09192E; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── Dots ── */
+  .dots {
+    display: flex; gap: 8px; justify-content: center;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 4px;
+    background: rgba(201,160,85,0.25);
+    cursor: pointer; transition: all 0.35s ease;
+  }
+  .dot.active { width: 28px; background: var(--gold); }
+
+  /* ══════════════════════════════════════════
+     CARD 1 — CAPA
+  ══════════════════════════════════════════ */
+  .c1 {
+    background: linear-gradient(145deg, #081526 0%, #102040 60%, #0A1B35 100%);
+  }
+  .c1 .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,160,85,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,160,85,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .c1 .circle-deco {
+    position: absolute; right: -80px; top: -80px;
+    width: 380px; height: 380px; border-radius: 50%;
+    border: 1px solid rgba(201,160,85,0.06);
+  }
+  .c1 .circle-deco2 {
+    position: absolute; right: -20px; top: -20px;
+    width: 260px; height: 260px; border-radius: 50%;
+    border: 1px solid rgba(201,160,85,0.08);
+  }
+  .c1 .photo {
+    position: absolute; right: 0; top: 0;
+    width: 300px; height: 100%;
+    overflow: hidden;
+  }
+  .c1 .photo img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+  }
+  .c1 .photo::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(to left,  transparent 30%, #081526 90%),
+      linear-gradient(to top,   rgba(8,21,38,0.85) 0%, transparent 50%),
+      linear-gradient(to bottom,rgba(8,21,38,0.5)  0%, transparent 30%);
+  }
+  .c1 .badge {
+    position: absolute; top: 28px; left: 28px;
+    background: rgba(201,160,85,0.12);
+    border: 1px solid rgba(201,160,85,0.35);
+    color: var(--gold); font-size: 8.5px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 5px 13px; border-radius: 20px;
+  }
+  .c1 .body {
+    position: absolute; bottom: 0; left: 0;
+    padding: 0 32px 32px;
+    background: linear-gradient(to top, #081526 55%, transparent);
+    padding-top: 80px; width: 68%;
+  }
+  .c1 .overline {
+    color: var(--gold); font-size: 10px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .c1 h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; color: var(--white); line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .c1 h1 em { color: var(--gold); font-style: normal; }
+  .c1 .sub {
+    font-size: 11.5px; color: var(--muted); line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .c1 .author {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .c1 .author-bar { width: 28px; height: 2px; background: var(--gold); border-radius: 2px; }
+  .c1 .author-name { font-size: 10.5px; color: rgba(255,255,255,0.5); font-weight: 500; }
+  .c1 .hint {
+    position: absolute; bottom: 32px; right: 28px;
+    font-size: 9.5px; color: rgba(255,255,255,0.25);
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  /* ══════════════════════════════════════════
+     CARDS 2, 3, 4 — CONTEÚDO
+  ══════════════════════════════════════════ */
+  .c-content {
+    background: linear-gradient(150deg, #09192E 0%, #0E2040 100%);
+    padding: 32px 32px 28px;
+    display: flex; flex-direction: column;
+  }
+  .c-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 18px;
+  }
+  .c-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; line-height: 1; font-weight: 700;
+    color: rgba(201,160,85,0.10); letter-spacing: -3px;
+    margin-top: -8px;
+  }
+  .c-brand { font-size: 9.5px; color: rgba(255,255,255,0.3); text-align: right; }
+  .c-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,160,85,0.08);
+    color: var(--gold); font-size: 9px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 12px; margin-bottom: 10px;
+    border-radius: 0 4px 4px 0;
+  }
+  .c-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px; color: var(--white); line-height: 1.3;
+    margin-bottom: 22px;
+  }
+  .c-title em { color: var(--gold); font-style: normal; }
+  .items { list-style: none; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .item { display: flex; gap: 13px; align-items: flex-start; }
+  .item-icon {
+    width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+    background: rgba(201,160,85,0.08);
+    border: 1px solid rgba(201,160,85,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+  .item-body { flex: 1; }
+  .item-title { font-size: 12px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+  .item-desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .item-desc b { color: rgba(201,160,85,0.9); font-weight: 600; }
+  .c-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.05);
+    margin-top: auto;
+  }
+  .c-foot-name { font-size: 9.5px; color: rgba(255,255,255,0.3); }
+  .c-foot-prog { font-size: 10px; font-weight: 700; color: rgba(201,160,85,0.5); letter-spacing: 1px; }
+
+  /* ══════════════════════════════════════════
+     CARD 5 — SEEDING
+  ══════════════════════════════════════════ */
+  .c5 {
+    background: linear-gradient(145deg, #08172A 0%, #0D2040 100%);
+    position: relative; overflow: hidden;
+  }
+  .c5 .photo {
+    position: absolute; right: -10px; bottom: 0;
+    width: 270px; height: 440px; overflow: hidden;
+  }
+  .c5 .photo img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+  }
+  .c5 .photo::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(to right, transparent 35%, #08172A 95%),
+      linear-gradient(to top,   rgba(8,23,42,0.9) 0%, transparent 40%);
+  }
+  .c5 .deco-line {
+    position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 60%);
+  }
+  .c5 .body {
+    position: relative; z-index: 2;
+    padding: 36px 30px;
+    height: 100%; display: flex; flex-direction: column;
+    max-width: 320px;
+  }
+  .c5 .eyebrow {
+    font-size: 9px; letter-spacing: 2.5px; font-weight: 700;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .c5 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--white); line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .c5 h2 em { color: var(--gold); font-style: normal; }
+  .c5 .text {
+    font-size: 11.5px; color: var(--muted); line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .c5 .feats { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 26px; }
+  .c5 .feats li {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 11px; color: rgba(255,255,255,0.72);
+  }
+  .c5 .feats li::before {
+    content: ''; width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(201,160,85,0.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpolyline points='4,9 7.5,12.5 14,5.5' stroke='%23C9A055' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+    border: 1px solid rgba(201,160,85,0.28);
+  }
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #08172A; font-size: 12px; font-weight: 800;
+    padding: 13px 22px; border-radius: 10px;
+    border: none; cursor: pointer; letter-spacing: 0.3px;
+    width: fit-content;
+    box-shadow: 0 8px 24px rgba(201,160,85,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,160,85,0.4); }
+  .c5 .footer-sig {
+    margin-top: auto; font-size: 9.5px;
+    color: rgba(255,255,255,0.25);
+  }
+</style>
+</head>
+<body>
+
+<div class="carousel-wrapper">
+  <div class="carousel-track" id="track">
+
+    <!-- ══ CARD 1 — CAPA ══ -->
+    <div class="card c1 active" data-i="0">
+      <div class="grid"></div>
+      <div class="circle-deco"></div>
+      <div class="circle-deco2"></div>
+      <div class="photo"><img src="angelica.jpg" alt="Dra. Angélica Kischener"></div>
+      <div class="badge">Para Médicos Veterinários</div>
+      <div class="body">
+        <div class="overline">Ômega 3 · EPA &amp; DHA</div>
+        <h1>Modulação<br>Metabólica com<br><em>Ácidos Graxos</em><br>Essenciais</h1>
+        <p class="sub">O que a evidência científica revela sobre o papel clínico do ômega 3 na medicina de pequenos animais</p>
+        <div class="author">
+          <div class="author-bar"></div>
+          <span class="author-name">Dra. Angélica Kischener · Nutrição Animal</span>
+        </div>
+      </div>
+      <div class="hint">deslize ›</div>
+    </div>
+
+    <!-- ══ CARD 2 — INFLAMAÇÃO ══ -->
+    <div class="card c-content" data-i="1">
+      <div class="c-top">
+        <span class="c-num">01</span>
+        <span class="c-brand">Dra. Angélica Kischener</span>
+      </div>
+      <div class="c-tag">Imunologia &amp; Inflamação</div>
+      <h2 class="c-title">Modulação da<br><em>Cascata Inflamatória</em></h2>
+      <ul class="items">
+        <li class="item">
+          <div class="item-icon">🔬</div>
+          <div class="item-body">
+            <div class="item-title">Competição com Ácido Araquidônico</div>
+            <div class="item-desc">O EPA compete na via da <b>COX-2 e 5-LOX</b>, deslocando o AA e reduzindo a síntese de <b>PGE2, TXA2 e LTB4</b> — eicosanoides centrais na amplificação inflamatória.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="item-icon">🧪</div>
+          <div class="item-body">
+            <div class="item-title">Resolvinas e Protectinas</div>
+            <div class="item-desc">EPA e DHA são precursores de <b>resolvinas E e D</b> e protectinas — lipídios bioativos que promovem a <b>resolução ativa</b> da inflamação, não apenas sua supressão.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="item-icon">⚕️</div>
+          <div class="item-body">
+            <div class="item-title">Indicações Clínicas</div>
+            <div class="item-desc"><b>DAP, osteoartrite, DRC, IBD e linfoma</b> — condições em que o perfil de eicosanoides impacta diretamente o prognóstico e a responsividade ao tratamento.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="c-foot">
+        <span class="c-foot-name">Angélica Kischener · Nutrição Animal</span>
+        <span class="c-foot-prog">2 / 5</span>
+      </div>
+    </div>
+
+    <!-- ══ CARD 3 — DERMATOLOGIA ══ -->
+    <div class="card c-content" data-i="2">
+      <div class="c-top">
+        <span class="c-num">02</span>
+        <span class="c-brand">Dra. Angélica Kischener</span>
+      </div>
+      <div class="c-tag">Dermatologia Clínica</div>
+      <h2 class="c-title">Barreira Cutânea<br>e <em>Qualidade de Pelagem</em></h2>
+      <ul class="items">
+        <li class="item">
+          <div class="item-icon">🛡️</div>
+          <div class="item-body">
+            <div class="item-title">Redução do TEWL</div>
+            <div class="item-desc">EPA e DHA fortalecem a camada lipídica epidérmica, reduzindo o <b>trans-epidermal water loss</b> e restaurando a função de barreira em pacientes atópicos.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="item-icon">🧬</div>
+          <div class="item-body">
+            <div class="item-title">Modulação Th2 e IgE</div>
+            <div class="item-desc">Evidências suportam redução da polarização <b>Th2</b>, queda nos níveis de <b>IL-4, IL-13 e IgE</b> em cães com dermatite atópica canina (DAC), com impacto direto no prurido.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="item-icon">✨</div>
+          <div class="item-body">
+            <div class="item-title">Estrutura Capilar</div>
+            <div class="item-desc">Aumento de <b>ceramidas e ácidos graxos</b> na matriz capilar, melhorando brilho, reduzindo descamação e melhorando quadros de seborreia seca.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="c-foot">
+        <span class="c-foot-name">Angélica Kischener · Nutrição Animal</span>
+        <span class="c-foot-prog">3 / 5</span>
+      </div>
+    </div>
+
+    <!-- ══ CARD 4 — CARDIO/NEURO ══ -->
+    <div class="card c-content" data-i="3">
+      <div class="c-top">
+        <span class="c-num">03</span>
+        <span class="c-brand">Dra. Angélica Kischener</span>
+      </div>
+      <div class="c-tag">Cardiologia &amp; Neurologia</div>
+      <h2 class="c-title"><em>Cardioproteção</em><br>e Neuroproteção</h2>
+      <ul class="items">
+        <li class="item">
+          <div class="item-icon">🫀</div>
+          <div class="item-body">
+            <div class="item-title">Efeito Antiarrítmico do EPA</div>
+            <div class="item-desc">Estabilização de membranas cardiomiocitárias, redução de <b>triglicerídeos plasmáticos</b> e melhora do débito cardíaco em cães com <b>cardiomiopatia dilatada (DCM)</b>.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="item-icon">🧠</div>
+          <div class="item-body">
+            <div class="item-title">DHA e Neuroproteção</div>
+            <div class="item-desc">DHA é estrutural nas membranas neuronais: essencial para <b>mielinização, plasticidade sináptica</b> e desenvolvimento cognitivo — crítico em neonatos e filhotes.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="item-icon">🐈</div>
+          <div class="item-body">
+            <div class="item-title">Atenção Especial em Gatos</div>
+            <div class="item-desc">Felinos têm <b>baixíssima atividade da Δ6-dessaturase</b>, tornando o DHA pré-formado indispensável na dieta — conversão endógena de ALA é insuficiente.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="c-foot">
+        <span class="c-foot-name">Angélica Kischener · Nutrição Animal</span>
+        <span class="c-foot-prog">4 / 5</span>
+      </div>
+    </div>
+
+    <!-- ══ CARD 5 — SEEDING PÓS-GRADUAÇÃO ══ -->
+    <div class="card c5" data-i="4">
+      <div class="deco-line"></div>
+      <div class="photo"><img src="angelica.jpg" alt="Dra. Angélica Kischener"></div>
+      <div class="body">
+        <div class="eyebrow">Pós-graduação · Nutrição Animal</div>
+        <h2>Você domina a <em>prescrição clínica</em> do ômega 3?</h2>
+        <p class="text">Saber que EPA e DHA fazem bem é só o começo. Calcular a dose terapêutica correta, escolher a fonte ideal e integrar ao manejo nutricional completo exige formação especializada.</p>
+        <ul class="feats">
+          <li>Dosimetria e farmaconutrição aplicada</li>
+          <li>Formulação de dietas terapêuticas</li>
+          <li>Casos clínicos reais comentados</li>
+          <li>Relação EPA:DHA por condição clínica</li>
+        </ul>
+        <button class="cta">Quero me especializar →</button>
+        <div class="footer-sig">Pós-graduação em Nutrição e Formulação de Alimentos para Cães e Gatos</div>
+      </div>
+    </div>
+
+  </div><!-- /track -->
+
+  <button class="nav-btn nav-prev" id="prev">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="nav-btn nav-next" id="next">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+
+<div class="dots" id="dots">
+  <div class="dot active" data-d="0"></div>
+  <div class="dot" data-d="1"></div>
+  <div class="dot" data-d="2"></div>
+  <div class="dot" data-d="3"></div>
+  <div class="dot" data-d="4"></div>
+</div>
+
+<script>
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const dots  = Array.from(document.querySelectorAll('.dot'));
+  let cur = 0, animating = false;
+
+  function go(to) {
+    if (animating || to === cur) return;
+    animating = true;
+    const dir = to > cur ? 1 : -1;
+    const prev = cur;
+
+    cards[prev].classList.remove('active');
+    cards[prev].classList.add(dir > 0 ? 'exit-left' : 'exit-right');
+    dots[prev].classList.remove('active');
+
+    cards[to].classList.add(dir > 0 ? 'enter-right' : 'enter-left');
+    cards[to].offsetWidth; // reflow
+    cards[to].classList.remove('enter-right','enter-left');
+    cards[to].classList.add('active');
+    dots[to].classList.add('active');
+
+    cur = to;
+
+    setTimeout(() => {
+      cards[prev].classList.remove('exit-left','exit-right');
+      animating = false;
+    }, 480);
+  }
+
+  document.getElementById('next').addEventListener('click', () => go((cur + 1) % cards.length));
+  document.getElementById('prev').addEventListener('click', () => go((cur - 1 + cards.length) % cards.length));
+  dots.forEach(d => d.addEventListener('click', () => go(+d.dataset.d)));
+
+  // Teclado
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go((cur + 1) % cards.length);
+    if (e.key === 'ArrowLeft')  go((cur - 1 + cards.length) % cards.length);
+  });
+
+  // Swipe
+  let sx = 0;
+  const track = document.getElementById('track');
+  track.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const dx = sx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 50) dx > 0 ? go((cur+1)%cards.length) : go((cur-1+cards.length)%cards.length);
+  });
+</script>
+</body>
+</html>
